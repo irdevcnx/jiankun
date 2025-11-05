@@ -1,0 +1,218 @@
+﻿<krpano onstart="startup();">
+<include url="skin/vtourskin.xml" />
+<include url="plugins/circle_hotspots.xml"/>
+    
+	<!-- customize skin settings: maps, gyro, webvr, thumbnails, tooltips, layout, design, ... -->
+	<skin_settings maps="false"
+	               maps_type="google"
+	               maps_bing_api_key=""
+	               maps_google_api_key=""
+	               maps_zoombuttons="false"
+	               maps_loadonfirstuse="true"
+	               gyro="true"
+	               gyro_keeplookingdirection="false"
+	               webvr="true"
+	               webvr_keeplookingdirection="true"
+	               webvr_prev_next_hotspots="true"
+	               autotour="false"
+	               littleplanetintro="false"
+	               followmousecontrol="false"
+	               title="true"
+	               thumbs="true"
+	               thumbs_width="120" thumbs_height="80" thumbs_padding="10" thumbs_crop="0|0|240|160"
+	               thumbs_opened="false"
+	               thumbs_text="true"
+	               thumbs_dragging="true"
+	               thumbs_onhoverscrolling="false"
+	               thumbs_scrollbuttons="false"
+	               thumbs_scrollindicator="false"
+	               thumbs_loop="false"
+	               tooltips_buttons="false"
+	               tooltips_thumbs="false"
+	               tooltips_hotspots="false"
+	               tooltips_mapspots="false"
+	               deeplinking="false"
+	               loadscene_flags="MERGE"
+	               loadscene_blend="OPENBLEND(0.5, 0.0, 0.75, 0.05, linear)"
+	               loadscene_blend_prev="SLIDEBLEND(0.5, 180, 0.75, linear)"
+	               loadscene_blend_next="SLIDEBLEND(0.5,   0, 0.75, linear)"
+	               loadingtext="loading..."
+	               layout_width="100%"
+	               layout_maxwidth="814"
+	               controlbar_width="-24"
+	               controlbar_height="40"
+	               controlbar_offset="20"
+	               controlbar_offset_closed="-40"
+	               controlbar_overlap.no-fractionalscaling="10"
+	               controlbar_overlap.fractionalscaling="0"
+	               design_skin_images="vtourskin.png"
+	               design_bgcolor="0x2D3E50"
+	               design_bgalpha="0.8"
+	               design_bgborder="0"
+	               design_bgroundedge="1"
+	               design_bgshadow="0 4 10 0x000000 0.3"
+	               design_thumbborder_bgborder="3 0xFFFFFF 1.0"
+	               design_thumbborder_padding="2"
+	               design_thumbborder_bgroundedge="0"
+	               design_text_css="color:#FFFFFF; font-family:Arial;"
+	               design_text_shadow="1"
+	               />
+
+	<layer name="logo" url="images/logo.png" keep="true" enabled="true" width="150" height="90" align="lefttop" x="30" y="30" alpha="1.0"  />
+
+	
+	<action name="startup">
+		if(startscene === null, copy(startscene,scene[0].name));
+		loadscene(get(startscene), null, MERGE);
+		bombtimer(0);
+        hidemaponmobile();
+	</action>
+	
+		
+	<autorotate enabled="true" waittime="4" speed="4.0"/>
+	<display movequality="HIGHSHARP" stillquality="HIGHSHARP" />
+
+
+	<!-- the image map -->
+	<layer name="map" url="images/floorplan.png?111" keep="true" align="righttop" x="16" y="16" width="160" height="160" handcursor="false" scalechildren="true" maskchildren="true" onclick="openmap();">
+	
+	<layer name="room1" type="container" align="lefttop" x="0" y="0" width="500" height="600" maskchildren="true">
+	<layer name="spot1" url="images/mappoint.png" align="lefttop" edge="center" x="228" y="395"  zorder="2" onclick="loadscene(vr01, null, MERGE, BLEND(1));" />
+	</layer>
+
+	<layer name="room2" type="container" align="lefttop" x="0" y="0" width="500" height="600" maskchildren="true">
+	<layer name="spot2" url="images/mappoint.png" align="lefttop" edge="center" x="228" y="269"  zorder="2" onclick="loadscene(vr02, null, MERGE, BLEND(1));" />
+	</layer>
+
+	<layer name="room3" type="container" align="lefttop" x="0" y="0" width="500" height="600" maskchildren="true">
+	<layer name="spot3" url="images/mappoint.png" align="lefttop" edge="center" x="260" y="190"  zorder="2" onclick="loadscene(vr03, null, MERGE, BLEND(1));" />
+	</layer>
+
+	<layer name="room4" type="container" align="lefttop" x="0" y="0" width="500" height="600" maskchildren="true">
+	<layer name="spot4" url="images/mappoint.png" align="lefttop" edge="center" x="363" y="236"  zorder="2" onclick="loadscene(vr04, null, MERGE, BLEND(1));" />
+	</layer>
+
+	<layer name="room5" type="container" align="lefttop" x="0" y="0" width="500" height="600" maskchildren="true">
+	<layer name="spot5" url="images/mappoint.png" align="lefttop" edge="center" x="123" y="392"  zorder="2" onclick="loadscene(vr05, null, MERGE, BLEND(1));" />
+	</layer>
+
+	<layer name="room6" type="container" align="lefttop" x="0" y="0" width="500" height="600" maskchildren="true">
+	<layer name="spot6" url="images/mappoint.png" align="lefttop" edge="center" x="123" y="290"  zorder="2" onclick="loadscene(vr06, null, MERGE, BLEND(1));" />
+	</layer>
+
+    </layer>
+
+
+	<layer name="radar" keep="true" visible="false"
+	       url="plugins/radar.swf"
+	       alturl="plugins/radar.js"
+	       align="center" edge="center"
+	       fillcolor="0x00c700" fillalpha="0.5" scale="1.0"
+	       headingoffset="0"
+	       />
+	<layer name="activespot" parent="radar" url="images/mappointactive.png" keep="true" align="center" edge="center" />
+
+	<!-- the scenes -->
+	<!-- the scenes -->
+	<scene name="vr01" onstart="activatespot(spot1, 0);" title="Kitchen" thumburl="images/01.jpg?111" >
+	<view hlookat="80" vlookat="0" fov="80" fovmin="60" fovmax="100" />
+	<image><cube url="images/01/pano_%s.jpg" /></image>
+	<hotspot name="vr02" style="hs_circle" ath="-10" atv="10" tag="Dining" hotspotlookat="110" />        
+	<hotspot name="vr04" style="hs_circle" ath="28" atv="10" tag="Bedroom 1" hotspotlookat="40" />
+	<hotspot name="vr05" style="hs_circle" ath="-150" atv="10" tag="Master Bedroom" hotspotlookat="-80" />
+	</scene>
+
+	<scene name="vr02" onstart="activatespot(spot2, 10);" title="Dining" thumburl="images/02.jpg?12" >
+	<view hlookat="110" vlookat="0" fov="80" fovmin="60" fovmax="100" />
+	<image><cube url="images/02/pano_%s.jpg?22" /></image>
+	<hotspot name="vr01" style="hs_circle" ath="160" atv="10" tag="Kitchen" hotspotlookat="80" />
+	<hotspot name="vr03" style="hs_circle" ath="0" atv="10" tag="Living" hotspotlookat="0" />
+	<hotspot name="vr04" style="hs_circle" ath="55" atv="10" tag="Bedroom 1" hotspotlookat="40" />
+	<hotspot name="vr05" style="hs_circle" ath="180" atv="10" tag="Master Bedroom" hotspotlookat="-80" />
+	</scene>
+
+	<scene name="vr03" onstart="activatespot(spot3, 0);" title="Living" thumburl="images/03.jpg?111" >
+	<view hlookat="0" vlookat="0" fov="80" fovmin="60" fovmax="100" />
+	<image><cube url="images/03/pano_%s.jpg" /></image>
+	<hotspot name="vr02" style="hs_circle" ath="190" atv="10" tag="Dining" hotspotlookat="110" />
+	<hotspot name="vr04" style="hs_circle" ath="100" atv="10" tag="Bedroom 1" hotspotlookat="40" />
+	<hotspot name="vr07" style="hs_circle" ath="0" atv="10" tag="Scenery View" hotspotlookat="-90" />
+	</scene>
+
+	<scene name="vr04" onstart="activatespot(spot4, 10);" title="Bedroom 1" thumburl="images/04.jpg?111" >
+	<view hlookat="40" vlookat="0" fov="80" fovmin="60" fovmax="100" />
+	<image><cube url="images/04/pano_%s.jpg" /></image>
+	<hotspot name="vr03" style="hs_circle" ath="-110" atv="10" tag="Living" hotspotlookat="0" />
+	</scene>
+
+	<scene name="vr05" onstart="activatespot(spot5, 0);" title="Master Bedroom" thumburl="images/05.jpg?111" >
+	<view hlookat="-80" vlookat="0" fov="80" fovmin="60" fovmax="100" />
+	<image><cube url="images/05/pano_%s.jpg" /></image>
+	<hotspot name="vr01" style="hs_circle" ath="125" atv="10" tag="Kitchen" hotspotlookat="80" />
+	<hotspot name="vr06" style="hs_circle" ath="10" atv="10" tag="Master Bedroom" hotspotlookat="30" />
+	</scene>
+
+	<scene name="vr06" onstart="activatespot(spot6, -10);" title="Master Bedroom" thumburl="images/06.jpg?111" >
+	<view hlookat="30" vlookat="0" fov="80" fovmin="60" fovmax="100" />
+	<image><cube url="images/06/pano_%s.jpg" /></image>
+	<hotspot name="vr05" style="hs_circle" ath="190" atv="10" tag="Master Bedroom" hotspotlookat="-80" />
+	</scene>
+
+	<scene name="vr07" title="Scenery View" thumburl="images/07.jpg?111">
+	<view hlookat="-90" vlookat="0" fov="80" fovmin="60" fovmax="100" />
+	<image><cube url="images/07/pano_%s.jpg" /></image>
+	<hotspot name="vr03" style="hs_circle" ath="-90" atv="80" tag="Back To Show Unit" hotspotlookat="0" />
+	</scene>
+
+    
+	<events onmousedown=" set(bt,0); "/>
+    <events onkeydown=" set(bt,0); "/>
+
+	<!-- Actions -->
+
+	<action name="activatespot">
+	set(layer[radar].parent, layer[%1]);
+	set(layer[radar].visible, true);
+	set(layer[radar].heading, %2);
+	</action>
+	
+	<action name="closemap">
+      set(onclick, openmap());
+      tween(width,160);
+      tween(height,160);
+	</action>
+
+      <action name="openmap">
+      set(onclick, closemap() );
+      tween(width,300);
+      tween(height,300);
+    	</action>
+	
+	<action name="bombtimer">
+	set(bt,%1);
+	add(bt,1);
+	delayedcall(1, bombtimer(get(bt))); 
+	if(bt == 60, set(bt,0); nextscene();, );
+	</action>
+
+    <action name="showterm">
+    if(
+        layer[disclaimer].visible===false, set(layer[disclaimer].visible,true),
+        set(layer[disclaimer].visible,false)    
+    );
+    </action>
+    
+    <action name="hidemaponmobile">
+    if(ismobile, set(layer[map].visible,false))
+    </action>
+    
+    
+	<action name="nextscene">
+	set(ns, get(scene[get(xml.scene)].index) );
+	set(maxs, get(scene.count) );
+	add(ns,1);
+	if(ns == maxs, set(ns,0);, );
+	loadscene( get(scene[get(ns)].name ), null, MERGE, BLEND(1.5) );
+	</action>
+
+</krpano>
